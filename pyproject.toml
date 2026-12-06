@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langchain-zambo"
+version = "0.2.0"
+description = "Zambo's 153 MCP tools as LangChain tools: run real jobs from LangChain/LangGraph and get a verifiable receipt for every call. Free 72-hour trial, then $0.99 Day Pass or $29 Pass."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Brennan Zambo" }]
+keywords = ["zambo", "mcp", "langchain", "langgraph", "agents", "ai-tools"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "langchain-core>=0.3",
+    "requests>=2.31",
+]
+
+[project.urls]
+"AER-1 standard" = "https://zambo.dev/aer1/"
+"Add Zambo to your AI" = "https://zambo.dev/add"
+Homepage = "https://zambo.dev"
+Documentation = "https://zambo.dev/docs"
+
+[tool.setuptools.packages.find]
+where = ["src"]
