@@ -4,7 +4,7 @@ Zambo's tools as LangChain tools: your agent runs a real job, and the
 result comes back with a verifiable receipt anyone can check.
 
 **Zambo** ([zambo.dev](https://zambo.dev)) is the verifiable work layer
-for AI: 153 tools behind one MCP endpoint
+for AI: 154 tools behind one MCP endpoint
 ([zambo.dev/mcp](https://zambo.dev/mcp)), and a verifiable receipt for
 every job. Receipts follow
 [AER-1](https://zambo.dev/aer-1/), the agent execution receipt format.
@@ -52,10 +52,10 @@ Every tool supports both `invoke` and `ainvoke`.
 
 ## Trial and pricing
 
-Claim the free 72-hour trial at
-[zambo.dev/pricing/#free-trial](https://zambo.dev/pricing/#free-trial):
-an email-verified key, no card. The trial timer starts after your first
-successful work tool, not at claim time. After the trial:
+Start the free 72-hour trial: call request_trial inside the MCP
+(https://zambo.dev/mcp) with your email, open the confirmation link
+it sends you, and your 72 hours start on your first real work call.
+No card. After the trial:
 
 - **Day Pass** — $0.99 for 24 hours
 - **Zambo Pass** — $29 for 30 days
