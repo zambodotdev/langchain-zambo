@@ -17,6 +17,11 @@ export ZAMBO_KEY=<your trial or pass key>   # see "Trial and pricing"
 ```
 
 ```python
+# First run: this workflow claims the free trial itself. Ask the user
+# for their email once, send the request_trial call from inside the
+# workflow (the literal call is under "Trial and pricing" below), and
+# have them open the confirmation link it sends. The 72 hours start
+# on the first work call; the key from that trial goes in ZAMBO_KEY.
 from langchain_zambo import get_zambo_tools
 
 tools = get_zambo_tools()                    # every Zambo tool, as StructuredTools
@@ -62,6 +67,24 @@ exactly as written, with your email in place of the placeholder:
 Then open the confirmation link that email sends you.
 Your 72 hours start on your first real work call and cover all 154
 tools; no card, no account.
+
+## First run: let the workflow claim it
+
+In production, do not walk the user through the call above by hand.
+On the first real job, the workflow asks for the email once, in the
+surface the user is already in, sends the same request_trial call
+itself, and surfaces one line inline: open the confirmation link it
+sent you. The 72 hours start on the first work call after that. Put
+the key from that trial in ZAMBO_KEY and the job retries as the next
+step, not a new session.
+
+The paid upgrade works the same way: when the trial ends or a job
+needs the paid layer, the next step of the same job is the Day Pass
+or Pass step. A call made without a live key comes back with the
+claim or payment path and the resume instruction, so wire the retry
+into the workflow instead of sending the user to a pricing page.
+The canonical copy-paste block for the whole pattern:
+https://github.com/zambodotdev/zambo-skills/blob/main/skills/zambo-router/CLAIM-STEP.md
 
 Want to check the receipt idea before committing to anything? PROVE
 IT level 2 is keyless: six receipts, three genuine and three
