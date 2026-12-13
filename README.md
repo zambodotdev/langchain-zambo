@@ -30,7 +30,7 @@ print(price.invoke({"symbol": "BTC"}))
 ```
 
 Open the receipt URL: it is the public record of that exact call. Anyone
-can check any receipt at [zambo.dev/verify](https://zambo.dev/verify/) —
+can check any receipt at [zambo.dev/verify](https://zambo.dev/verify/),
 no account, no key.
 
 ## Use with a LangGraph agent
@@ -52,15 +52,33 @@ Every tool supports both `invoke` and `ainvoke`.
 
 ## Trial and pricing
 
-Start the free 72-hour trial: call request_trial inside the MCP
-(https://zambo.dev/mcp) with your email, open the confirmation link
-it sends you, and your 72 hours start on your first real work call.
-No card. After the trial:
+Start the free 72-hour trial. Send this call to https://zambo.dev/mcp
+exactly as written, with your email in place of the placeholder:
 
-- **Day Pass** — $0.99 for 24 hours
-- **Zambo Pass** — $29 for 30 days
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"request_trial","arguments":{"email":"you@example.com"}}}
+```
 
-One payment, no auto-renewal. Pass your key with
+Then open the confirmation link that email sends you.
+Your 72 hours start on your first real work call and cover all 154
+tools; no card, no account.
+
+Want to check the receipt idea before committing to anything? PROVE
+IT level 2 is keyless: six receipts, three genuine and three
+tampered, and you check each one against the public verify endpoint.
+No key, no inbox, no signup:
+https://rambozambodotdev.gitlab.io/aer1-hub/prove-it.html
+
+After the trial:
+
+- **Day Pass**: $0.99 for 24 hours
+- **Zambo Pass**: $29 for 30 days
+- **Lifetime Pass**: $250 once
+
+One payment, no auto-renewal. AER-1 has 50+ independent implementers;
+teams running client work on the record usually start with the Pilot:
+$149 entry, credited toward the $999 full pilot
+(https://zambo.dev/pricing). Pass your key with
 `get_zambo_tools(zambo_key=...)` or the `ZAMBO_KEY` environment
 variable. The key is injected into each call and never printed.
 
