@@ -76,8 +76,7 @@ After the trial:
 - **Lifetime Pass**: $250 once
 
 One payment, no auto-renewal. AER-1 has 50+ independent implementers;
-teams running client work on the record usually start with the Pilot:
-$149 entry, credited toward the $999 full pilot
+Pilot: $149 entry, credited toward the $999 full pilot
 (https://zambo.dev/pricing). Pass your key with
 `get_zambo_tools(zambo_key=...)` or the `ZAMBO_KEY` environment
 variable. The key is injected into each call and never printed.
